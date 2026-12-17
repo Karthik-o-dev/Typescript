@@ -1,16 +1,12 @@
 const api = "https://opentdb.com/api.php?amount=10";
 
 type results = {
-    "type": "multiple",
-    "difficulty": "medium",
-    "category": "History",
-    "question": "In which years did the Battle of Gallipoli take place?",
-    "correct_answer": "1915 - 1916",
-    "incorrect_answers": [
-        "1914 - 1918",
-        "1914 - 1915",
-        "1915 - 1918"
-    ]
+    type: string,
+    difficulty: string,
+    category: string,
+    question: string,
+    correct_answer: string,
+    incorrect_answers: string[]
 }
 
 const getapi = async () => {
@@ -22,4 +18,11 @@ const getapi = async () => {
         console.log(err)
     }
 }
+
+(async () => {
+    const response = await getapi();
+    response.results.forEach(() => {
+
+    })
+})
 
